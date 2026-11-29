@@ -81,53 +81,6 @@
                 </div>
             </div>
 
-            <!-- اليمين: الشرح واللوج -->
-            <div class="right">
-                <div class="card">
-                    <h2>⚡ Stream Types</h2>
-                    <div class="types">
-                        <div class="type">
-                            <b>1. Readable</b>
-                            <p>بيقرا الداتا حتة حتة، زي ما بتقرا كتاب صفحة صفحة</p>
-                            <code>fs.createReadStream()</code>
-                        </div>
-                        <div class="type">
-                            <b>2. Writable</b>
-                            <p>بيكتب الداتا حتة حتة، زي ما بتكتب في كراسة</p>
-                            <code>fs.createWriteStream()</code>
-                        </div>
-                        <div class="type active">
-                            <b>3. Transform</b>
-                            <p>بيقرا ويعدل ويكتب في نفس الوقت</p>
-                            <code>zlib.createGzip()</code>
-                        </div>
-                    </div>
-                </div>
-
-                <div class="card log-card">
-                    <div class="log-head">
-                        <h2>📜 Stream Log</h2>
-                        <button class="clear" id="clearLog">Clear</button>
-                    </div>
-                    <div class="log" id="logBox">
-                        <div class="log-line"><span class="time">00:00:00</span> <span>Waiting for stream...</span>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
-
-        <!-- المطلوب منك -->
-        <div class="card task-card">
-            <h2>🎯 المطلوب منك في التاسك</h2>
-            <ol>
-                <li>اعمل <code>server.js</code> فيه <code>POST /upload</code> بيستقبل الملف بـ
-                    <code>Readable Stream</code></li>
-                <li>استخدم <code>highWaterMark: 16 * 1024</code> عشان تقسم الملف لـ Chunks 16KB</li>
-                <li>اعمل <code>Transform Stream</code> يحول الداتا لـ Uppercase قبل ما تتخزن</li>
-                <li>اعرض كل Chunk في الـ <code>#chunksBox</code> وحدث الـ Progress</li>
-                <li>لو ضغط Pause اعمل <code>stream.pause()</code> ولو Resume اعمل <code>stream.resume()</code></li>
-            </ol>
         </div>
 
     </div>
