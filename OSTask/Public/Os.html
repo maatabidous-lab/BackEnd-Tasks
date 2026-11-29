@@ -2,49 +2,74 @@
 <html lang="ar" dir="rtl">
 <head>
   <meta charset="UTF-8">
-  <title>Server Health</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>معلومات الجهاز | OS Module</title>
   <link rel="stylesheet" href="../Public/Os.css">
 </head>
 <body>
-  <div class="container">
-    <div class="header">
-      <h1>🖥️ حالة السيرفر</h1>
+  <main class="container">
+    <header class="header">
+      <h1>🖥️ معلومات الجهاز - OS Module</h1>
       <span id="status" class="badge ok">● ONLINE</span>
-    </div>
+    </header>
 
-    <div class="grid">
-      <div class="card">
-        <p>اسم السيرفر</p>
+    <!-- 1. معلومات النظام -->
+    <section class="grid">
+      <article class="card">
+        <p>اسم الجهاز - Hostname</p>
         <h2 id="hostname">...</h2>
-        <small id="platform">...</small>
-      </div>
+        <small id="username">...</small>
+      </article>
 
-      <div class="card">
-        <p>البروسيسور</p>
+      <article class="card">
+        <p>نظام التشغيل - Platform</p>
+        <h2 id="platform">...</h2>
+        <small id="arch">...</small>
+      </article>
+
+      <article class="card">
+        <p>اصدار النظام - Release</p>
+        <h2 id="release">...</h2>
+        <small id="type">...</small>
+      </article>
+    </section>
+
+    <!-- 2. البروسيسور -->
+    <section class="grid">
+      <article class="card">
+        <p>البروسيسور - CPU</p>
         <h2 id="cpus">...</h2>
         <small id="cpuModel">...</small>
-      </div>
+      </article>
 
-      <div class="card">
-        <p>شغال بقاله</p>
+      <article class="card">
+        <p>شغال بقاله - Uptime</p>
         <h2 id="uptime">...</h2>
-        <small>بالثانية</small>
-      </div>
+      </article>
 
-      <div class="card wide">
+      <article class="card">
+        <p>الحمل - Load Average</p>
+        <h2 id="loadAvg">...</h2>
+      </article>
+    </section>
+
+    <!-- 3. الرام -->
+    <section class="grid">
+      <article class="card wide">
         <div class="row">
-          <p>استخدام الرام</p>
+          <p>استخدام الرام - Memory</p>
           <b id="memPercent">0%</b>
         </div>
         <div class="bar">
-          <div id="memBar" class="fill"></div>
+          <div id="memBar" ></div>
         </div>
         <small id="memDetail">...</small>
-      </div>
-    </div>
+      </article>
+    </section>
 
     <p class="time">آخر تحديث: <span id="timestamp">...</span></p>
-  </div>
+  </main>
+
   <script src="../Public/Os.js"></script>
 </body>
 </html>

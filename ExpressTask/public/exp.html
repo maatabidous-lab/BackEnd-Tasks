@@ -1,10 +1,10 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="ar" dir="rtl">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <link rel="stylesheet" href="../public/exp.css">
-  <title>Express Task</title>
+  <title>اعرض عربيتك للبيع</title>
 </head>
 <body>
 
@@ -12,91 +12,99 @@
 
   <div class="header">
     <div>
-      <h1>Express.js Lab</h1>
-      <p>Build your first API with Express - No more raw http</p>
+      <h1>اعرض عربيتك <span>للبيع</span></h1>
+      <p>زوّد منتجك واحنا هنعرضهولك في المعرض - مجاناً</p>
     </div>
-    <span class="badge">TASK #2</span>
+    <span class="badge">معرضنا 🚗</span>
   </div>
 
-  <!-- Stats -->
-  <div class="grid">
-    <div class="card">
-      <p>Routes</p>
-      <h2>5 Routes</h2>
-      <small>GET / POST / DELETE</small>
-    </div>
-    <div class="card">
-      <p>Middleware</p>
-      <h2>2 Middlewares</h2>
-      <small>logger + json parser</small>
-    </div>
-    <div class="card">
-      <p>Port</p>
-      <h2>3000</h2>
-      <small>localhost:3000</small>
-    </div>
+  <!-- فورم اضافة عربية -->
+  <div class="card wide form-card">
+    <p>📝 أضف عربيتك</p>
+    <h2 style="font-size:20px; margin-bottom:16px;">مواصفات العربية</h2>
 
-    <!-- كارت عريض - الـ Tester -->
-    <div class="card wide">
-      <div class="row">
-        <div>
-          <p>Live API Tester</p>
-          <h2>جرب الـ API من هنا</h2>
+    <form id="carForm">
+      <div class="form-grid">
+        <div class="field">
+          <label>الماركة *</label>
+          <input type="text" id="brand" placeholder="مثال: BMW" required>
         </div>
-        <span class="badge ok">● Server Online</span>
-      </div>
-
-      <div class="tester">
-        <div class="method-row">
-          <select id="method">
-            <option value="GET">GET</option>
-            <option value="POST">POST</option>
-            <option value="DELETE">DELETE</option>
+        <div class="field">
+          <label>الموديل *</label>
+          <input type="text" id="model" placeholder="مثال: M4" required>
+        </div>
+        <div class="field">
+          <label>سنة الصنع *</label>
+          <input type="number" id="year" placeholder="2022" min="1980" max="2026" required>
+        </div>
+        <div class="field">
+          <label>السعر (جنيه) *</label>
+          <input type="number" id="price" placeholder="3500000" required>
+        </div>
+        <div class="field">
+          <label>اللون</label>
+          <input type="text" id="color" placeholder="أسود">
+        </div>
+        <div class="field">
+          <label>عداد الكيلومترات</label>
+          <input type="number" id="km" placeholder="50000">
+        </div>
+        <div class="field">
+          <label>ناقل الحركة</label>
+          <select id="transmission">
+            <option value="أوتوماتيك">أوتوماتيك</option>
+            <option value="مانيوال">مانيوال</option>
           </select>
-          <input type="text" id="url" value="/api/employees" placeholder="/api/employees">
-          <button class="btn-send" id="sendBtn">Send →</button>
         </div>
-
-        <label class="label">Body (for POST)</label>
-        <textarea id="bodyInput" rows="3" placeholder='{"name": "Ahmed", "role": "Pharmacist"}'></textarea>
-
-        <label class="label">Response</label>
-        <pre class="response" id="responseBox">{
-  "message": "Press Send to test your Express server..."
-}</pre>
+        <div class="field">
+          <label>نوع الوقود</label>
+          <select id="fuel">
+            <option value="بنزين">بنزين</option>
+            <option value="ديزل">ديزل</option>
+            <option value="كهرباء">كهرباء</option>
+            <option value="هايبرد">هايبرد</option>
+          </select>
+        </div>
+        <div class="field full">
+          <label>لينك صورة العربية</label>
+          <input type="url" id="image" placeholder="https://example.com/car.jpg">
+        </div>
+        <div class="field full">
+          <label>وصف العربية</label>
+          <textarea id="description" rows="3" placeholder="فابريكا، صيانات توكيل، رخصة سارية..."></textarea>
+        </div>
+        <div class="field">
+          <label>اسمك</label>
+          <input type="text" id="seller" placeholder="أحمد">
+        </div>
+        <div class="field">
+          <label>رقم التليفون</label>
+          <input type="tel" id="phone" placeholder="01xxxxxxxxx">
+        </div>
       </div>
+
+      <button type="submit" class="btn-send submit-btn" id="submitBtn">🚀 اعرض عربيتي للبيع</button>
+      <p id="formMsg" class="form-msg"></p>
+    </form>
+  </div>
+
+  <!-- المعرض -->
+  <div class="card wide">
+    <div class="row">
+      <div>
+        <p>Showroom</p>
+        <h2 style="font-size:20px;">العربيات المعروضة للبيع</h2>
+      </div>
+      <button class="btn-send" id="loadCarsBtn">🔄 تحديث المعرض</button>
     </div>
 
-    <!-- المطلوب -->
-    <div class="card wide">
-      <p>المطلوب منك</p>
-      <h2 style="font-size: 20px; margin-bottom: 12px;">🎯 اعمل ده في server.js</h2>
-      <ol class="task-list">
-        <li>اعمل <code>npm install express</code> واعمل سيرفر بـ <code>app.listen(3000)</code></li>
-        <li>اعمل <code>app.use(express.json())</code> عشان تقرا الـ Body</li>
-        <li>اعمل <code>app.get('/api/employees')</code> يرجع كل الموظفين</li>
-        <li>اعمل <code>app.post('/api/employees')</code> يضيف موظف جديد</li>
-        <li>اعمل <code>app.get('/api/employees/:id')</code> يجيب موظف واحد</li>
-        <li>اعمل Middleware يطبع <code>Method + URL + Time</code> لكل طلب</li>
-      </ol>
-    </div>
-
-    <!-- Routes Table -->
-    <div class="card wide">
-      <p>Routes Table</p>
-      <div class="routes">
-        <div class="route"><span class="m get">GET</span><code>/api/employees</code><span>Get all</span></div>
-        <div class="route"><span class="m get">GET</span><code>/api/employees/:id</code><span>Get one</span></div>
-        <div class="route"><span class="m post">POST</span><code>/api/employees</code><span>Create</span></div>
-        <div class="route"><span class="m del">DELETE</span><code>/api/employees/:id</code><span>Delete</span></div>
-      </div>
+    <div id="carsGrid" class="cars-grid">
+      <p class="muted">جاري تحميل العربيات...</p>
     </div>
   </div>
 
-  <div class="time">Express Task • Made with my favorite style ☕</div>
+  <div class="time">معرض العربيات • زوّد منتجك واحنا هنعرضهولك ☕</div>
 
 </div>
-
-<script src="../public/exp.js"></script>
 </body>
 </html>
