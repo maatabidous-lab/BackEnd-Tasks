@@ -16,7 +16,7 @@ async function OS(req, res) {
             CompRealese: Os.release(),
             CompPlateform: Os.platform(),
             CompCpu: Os.cpus()[0].model,
-            CompUpTime: Os.uptime(),
+            CompUpTime: Os.uptime(), 
             CompLoadAVG: Os.loadavg(),
             CompTotalRam: Number((Os.totalmem() / 1024 / 1024 / 1024).toFixed(1)),
             CompFreeRam: Number((Os.freemem() / 1024 / 1024 / 1024).toFixed(1)),

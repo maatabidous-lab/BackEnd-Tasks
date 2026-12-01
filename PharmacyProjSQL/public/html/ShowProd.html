@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="../css/Show.css">
+    <title>Pharmacy : Show Products</title>
+</head>
+<body>
+    
+    <div class="container">
+
+        <div class="head">
+            <div>
+                <h1>📦 All Products</h1>
+                <p>Manage your pharmacy inventory</p>
+            </div>
+            <a href="AddProd.html" class="btn add">+ Add Product</a>
+        </div>
+
+        <!-- Stats -->
+        <div class="stats">
+            <div class="stat"><b id="totalCount">0</b><span>كام منتج عندي</span></div>
+            <div class="stat"><b id="totalQty">0</b><span>عدد البضاعة </span></div>
+            <div class="stat"><b id="totalValue">0 EGP</b><span>السعر الكلي للبضاعة</span></div>
+            <div class="stat"><b id="totalAvg">0</b><span>متوسط سعر العلبة الواحدة</span></div>
+        </div>
+
+
+        <!-- Products Grid -->
+        <div id="productsGrid" class="grid"></div>
+        <!-- <p id="emptyMsg" class="empty" style="display:none">No products found... <a href="AddProd.html">Add first product</a></p> -->
+
+        <!-- Table View Toggle -->
+        <div class="card table-card">
+            <h2>📋 Table View</h2>
+            <div class="table-wrap">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Barcode</th>
+                            <th>Name</th>
+                            <th>Company</th>
+                            <th>Price</th>
+                            <th>Qty</th>
+                            <th>Expiry</th>
+                             <th>صلاحيته</th>
+                            <th>Action</th>
+                        </tr>
+                    </thead>
+                    <tbody id="tableBody">
+
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <script src="../js/Show.js"></script>
+</body>
+</html>
