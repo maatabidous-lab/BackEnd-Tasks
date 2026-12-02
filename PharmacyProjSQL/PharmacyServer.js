@@ -35,7 +35,6 @@ let RequestGet = async function (req, res, next) {
     }
 }
 app.get('/getProd', RequestGet)
-// ============= UPDATE MEDICINE ===========================
 // ============= DELETE MEDICINE ===========================
 let RequestDel = async function (req, res, next) {
     try {
